@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be My Valentine 💖</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ffd6e8, #ffeef6);
+      margin: 0;
+    }
+
+    .card {
+      background: #fff;
+      padding: 40px 30px 50px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .emoji {
+      font-size: 60px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: 22px;
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      position: relative;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 12px 28px;
+      font-size: 16px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #yesBtn {
+      background: #ff4f8b;
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(255, 79, 139, 0.4);
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.05);
+    }
+
+    #noBtn {
+      background: #f1f1f1;
+      color: #555;
+      position: absolute;
+    }
+
+    .gif-container {
+      display: none;
+      margin-top: 20px;
+    }
+
+    .gif-container img {
+      max-width: 100%;
+      border-radius: 16px;
+    }
+
+    .footer-text {
+      font-size: 12px;
+      color: #999;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="emoji">🐱💗</div>
+    <h1>Marcin, will you be my Valentine?</h1>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+
+    <div class="gif-container" id="gifBox">
+      <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" alt="Happy Love Gif" />
+      <p style="margin-top: 10px; font-weight: 600; color: #ff4f8b;">Yaaay! I knew it 💕😄</p>
+    </div>
+
+    <div class="footer-text">("No" seems a bit shy 😉)</div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const gifBox = document.getElementById('gifBox');
+    const buttons = document.querySelector('.buttons');
+
+    function moveNoButton() {
+      const btnRect = noBtn.getBoundingClientRect();
+      const parentRect = buttons.getBoundingClientRect();
+
+      const maxX = parentRect.width - btnRect.width;
+      const maxY = 60;
+
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+
+      noBtn.style.left = `${randomX}px`;
+      noBtn.style.top = `${randomY}px`;
+    }
+
+    noBtn.addEventListener('mouseenter', moveNoButton);
+    noBtn.addEventListener('touchstart', moveNoButton);
+
+    yesBtn.addEventListener('click', () => {
+      buttons.style.display = 'none';
+      gifBox.style.display = 'block';
+    });
+
+    // initial position
+    moveNoButton();
+  </script>
+</body>
+</html>
